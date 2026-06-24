@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>الطيار لتقنية المعلومات</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+    <header>
+        <div class="logo">
+            <img src="logo.jpg" alt="ALTYAR Trading Group" id="logo-img" />
+            <span class="logo-text">ALTYAR Trading Group</span>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center;">
+            <a href="/" style="color:#EED82A;text-decoration:none;font-size:15px;font-weight:bold;">🏠 الرئيسية</a>
+            <a href="/about.html" style="color:#ffffff;text-decoration:none;font-size:15px;">ℹ️ من نحن</a>
+            <div class="cart-icon" onclick="toggleCart()">
+                🛒 <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="categories">
+        <button class="active" onclick="filterProducts('all')">الكل</button>
+        <button onclick="filterProducts('أجهزة ستارلينك')">ستارلينك</button>
+        <button onclick="filterProducts('مودمات')">مودمات</button>
+        <button onclick="filterProducts('إكسسوارات')">إكسسوارات</button>
+    </nav>
+
+    <!-- شريط البحث -->
+    <div class="search-container">
+        <input type="text" id="search-input" placeholder="🔍 ابحث عن منتج..." onkeyup="searchProducts()" />
+        <button onclick="searchProducts()" class="search-btn">بحث</button>
+    </div>
+
+    <section class="section-title">
+        <h2>أحدث المنتجات</h2>
+    </section>
+
+    <section class="products-grid" id="products-grid">
+        <!-- يتم تحميل المنتجات هنا بواسطة JavaScript -->
+    </section>
+
+    <div id="cart-sidebar" class="cart-sidebar">
+        <h3>🛒 سلة المشتريات</h3>
+        <div id="cart-items"></div>
+        <div class="cart-total">
+            <span>المجموع:</span>
+            <span id="cart-total">0 ريال</span>
+        </div>
+        <button onclick="checkout()" class="checkout-btn">إتمام الطلب</button>
+        <button onclick="toggleCart()" class="close-cart">إغلاق</button>
+    </div>
+
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCheckout()">&times;</span>
+            <h2>📋 إتمام الطلب</h2>
+            <form id="order-form">
+                <input type="text" placeholder="الاسم الكامل" required />
+                <input type="tel" placeholder="رقم الجوال" required />
+                <input type="text" placeholder="المدينة" required />
+                <textarea placeholder="العنوان التفصيلي" rows="3"></textarea>
+                <button type="submit">تأكيد الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

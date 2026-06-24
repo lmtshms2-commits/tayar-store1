@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>من نحن - الطيار لتقنية المعلومات</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+        /* تنسيقات خاصة بصفحة من نحن */
+        .about-container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        .about-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .about-header h1 {
+            color: #EED82A;
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+        
+        .about-header .subtitle {
+            color: #888;
+            font-size: 18px;
+        }
+        
+        .about-card {
+            background: #111111;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 24px;
+            border: 1px solid #2a2a2a;
+            transition: 0.3s;
+        }
+        
+        .about-card:hover {
+            border-color: #EED82A;
+            box-shadow: 0 0 30px rgba(238, 216, 42, 0.05);
+        }
+        
+        .about-card h2 {
+            color: #EED82A;
+            font-size: 22px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .about-card p {
+            color: #cccccc;
+            line-height: 1.8;
+            font-size: 16px;
+        }
+        
+        .about-card ul {
+            list-style: none;
+            padding: 0;
+            margin-top: 10px;
+        }
+        
+        .about-card ul li {
+            color: #cccccc;
+            padding: 8px 0;
+            border-bottom: 1px solid #1a1a1a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .about-card ul li:last-child {
+            border-bottom: none;
+        }
+        
+        .about-card ul li .icon {
+            color: #EED82A;
+            font-size: 20px;
+            width: 30px;
+        }
+        
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        
+        .contact-item {
+            background: #0a0a0a;
+            padding: 16px;
+            border-radius: 10px;
+            border: 1px solid #2a2a2a;
+            text-align: center;
+        }
+        
+        .contact-item .icon {
+            font-size: 28px;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .contact-item .label {
+            color: #888;
+            font-size: 13px;
+        }
+        
+        .contact-item .value {
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            margin-top: 4px;
+        }
+        
+        .contact-item .value a {
+            color: #EED82A;
+            text-decoration: none;
+        }
+        
+        .contact-item .value a:hover {
+            text-decoration: underline;
+        }
+        
+        .back-home {
+            display: inline-block;
+            background: #EED82A;
+            color: #000000;
+            padding: 12px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 16px;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+        
+        .back-home:hover {
+            background: #d4c020;
+            transform: scale(1.02);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-top: 12px;
+        }
+        
+        .stat-item {
+            text-align: center;
+            background: #0a0a0a;
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #2a2a2a;
+        }
+        
+        .stat-item .number {
+            color: #EED82A;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        
+        .stat-item .label {
+            color: #888;
+            font-size: 14px;
+            margin-top: 4px;
+        }
+        
+        @media (max-width: 768px) {
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .about-header h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- الشريط العلوي -->
+    <header>
+        <div class="logo">
+            <img src="logo.jpg" alt="ALTYAR Trading Group" id="logo-img" />
+            <span class="logo-text">ALTYAR Trading Group</span>
+        </div>
+        <div style="display:flex;gap:16px;align-items:center;">
+            <a href="/" style="color:#ffffff;text-decoration:none;font-size:15px;">🏠 الرئيسية</a>
+            <a href="/about.html" style="color:#EED82A;text-decoration:none;font-size:15px;font-weight:bold;">ℹ️ من نحن</a>
+            <div class="cart-icon" onclick="window.location.href='/'">
+                🛒 <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- محتوى صفحة من نحن -->
+    <div class="about-container">
+
+        <!-- العنوان -->
+        <div class="about-header">
+            <h1>🇾🇪 من نحن</h1>
+            <p class="subtitle">الطيار لتقنية المعلومات والاتصالات</p>
+        </div>
+
+        <!-- نبذة عن الشركة -->
+        <div class="about-card">
+            <h2>✈️ شركة الطيار</h2>
+            <p>
+                شركة <strong style="color:#EED82A;">الطيار لتقنية المعلومات والاتصالات</strong> هي شركة يمنية رائدة 
+                في مجال توفير حلول الاتصالات وتقنية المعلومات. نعمل على تلبية احتياجات السوق اليمني من 
+                خلال توفير أحدث التقنيات وأفضل الأجهزة بأسعار تنافسية.
+            </p>
+            <br />
+            <p>
+                نؤمن بأن <strong style="color:#EED82A;">التكنولوجيا</strong> هي مفتاح التطور، ونسعى جاهدين لنكون 
+                الشريك الموثوق لعملائنا في رحلتهم الرقمية.
+            </p>
+        </div>
+
+        <!-- رؤيتنا ورسالتنا -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+            <div class="about-card">
+                <h2>👁️ رؤيتنا</h2>
+                <p>
+                    أن نكون الوجهة الأولى في اليمن لحلول الاتصالات وتقنية المعلومات، 
+                    وأن نساهم في بناء مجتمع رقمي متقدم.
+                </p>
+            </div>
+            <div class="about-card">
+                <h2>🎯 رسالتنا</h2>
+                <p>
+                    توفير منتجات وخدمات تقنية عالية الجودة تلبي احتياجات عملائنا، 
+                    مع التزامنا بالتميز والشفافية والثقة.
+                </p>
+            </div>
+        </div>
+
+        <!-- إحصائيات -->
+        <div class="about-card">
+            <h2>📊 إحصائياتنا</h2>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="number">+200</div>
+                    <div class="label">عميل سعيد</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">+50</div>
+                    <div class="label">منتج متنوع</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">+5</div>
+                    <div class="label">سنوات من الخبرة</div>
+                </div>
+                <div class="stat-item">
+                    <div class="number">🇾🇪</div>
+                    <div class="label">نخدم اليمن بالكامل</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- منتجاتنا -->
+        <div class="about-card">
+            <h2>📦 ماذا نقدم؟</h2>
+            <ul>
+                <li>
+                    <span class="icon">🛰️</span>
+                    <div>
+                        <strong style="color:#EED82A;">أجهزة ستارلينك</strong>
+                        <span style="color:#888;font-size:14px;display:block;">إنترنت فضائي عالي السرعة</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="icon">📶</span>
+                    <div>
+                        <strong style="color:#EED82A;">أجهزة مودمات</strong>
+                        <span style="color:#888;font-size:14px;display:block;">أحدث تقنيات الواي فاي</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="icon">🔌</span>
+                    <div>
+                        <strong style="color:#EED82A;">إكسسوارات</strong>
+                        <span style="color:#888;font-size:14px;display:block;">كابلات، محولات، حوامل تركيب</span>
+                    </div>
+                </li>
+                <li>
+                    <span class="icon">💡</span>
+                    <div>
+                        <strong style="color:#EED82A;">حلول تقنية</strong>
+                        <span style="color:#888;font-size:14px;display:block;">استشارات ودعم فني متكامل</span>
+                    </div>
+                </li>
+            </ul>
+        </div>
+
+        <!-- معلومات الاتصال -->
+        <div class="about-card">
+            <h2>📞 تواصل معنا</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span class="icon">📱</span>
+                    <div class="label">رقم الجوال</div>
+                    <div class="value"><a href="tel:0777714023">0777714023</a></div>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">🌐</span>
+                    <div class="label">الموقع الإلكتروني</div>
+                    <div class="value"><a href="https://altyar-ye.com" target="_blank">altyar-ye.com</a></div>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">📍</span>
+                    <div class="label">العنوان</div>
+                    <div class="value">عدن - المنصورة - شارع القصر</div>
+                </div>
+                <div class="contact-item">
+                    <span class="icon">🕐</span>
+                    <div class="label">ساعات العمل</div>
+                    <div class="value">من 9 صباحاً إلى 9 مساءً</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- زر العودة -->
+        <div style="text-align:center;">
+            <a href="/" class="back-home">🏠 العودة إلى المتجر</a>
+        </div>
+
+        <br /><br />
+    </div>
+
+    <!-- السلة الجانبية (نفس السلة في الصفحة الرئيسية) -->
+    <div id="cart-sidebar" class="cart-sidebar">
+        <h3>🛒 سلة المشتريات</h3>
+        <div id="cart-items"></div>
+        <div class="cart-total">
+            <span>المجموع:</span>
+            <span id="cart-total">0 ريال</span>
+        </div>
+        <button onclick="checkout()" class="checkout-btn">إتمام الطلب</button>
+        <button onclick="toggleCart()" class="close-cart">إغلاق</button>
+    </div>
+
+    <!-- نافذة الطلب -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeCheckout()">&times;</span>
+            <h2>📋 إتمام الطلب</h2>
+            <form id="order-form">
+                <input type="text" placeholder="الاسم الكامل" required />
+                <input type="tel" placeholder="رقم الجوال" required />
+                <input type="text" placeholder="المدينة" required />
+                <textarea placeholder="العنوان التفصيلي" rows="3"></textarea>
+                <button type="submit">تأكيد الطلب</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

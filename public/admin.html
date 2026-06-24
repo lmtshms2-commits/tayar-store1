@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>لوحة تحكم الطيار</title>
+    <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+    <div class="admin-container">
+        <header class="admin-header">
+            <h1>🛠️ لوحة تحكم الطيار</h1>
+            <div>
+                <a href="/" class="btn-back">← العودة للمتجر</a>
+            </div>
+        </header>
+
+        <!-- نموذج إضافة منتج -->
+        <section class="add-product">
+            <h2>➕ إضافة منتج جديد</h2>
+            <form id="product-form" enctype="multipart/form-data">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>اسم المنتج</label>
+                        <input type="text" name="name" required />
+                    </div>
+                    <div class="form-group">
+                        <label>السعر (دولار)</label>
+                        <input type="number" name="price" step="0.01" required />
+                    </div>
+                    <div class="form-group">
+                        <label>السعر (ريال) - اختياري</label>
+                        <input type="number" name="priceYER" placeholder="اختياري" />
+                    </div>
+                    <div class="form-group">
+                        <label>القسم</label>
+                        <select name="category" required>
+                            <option value="أجهزة ستارلينك">أجهزة ستارلينك</option>
+                            <option value="مودمات">مودمات</option>
+                            <option value="إكسسوارات">إكسسوارات</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>الوصف</label>
+                        <textarea name="description" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>محتويات الصندوق</label>
+                        <input type="text" name="whatsInBox" />
+                    </div>
+                    <div class="form-group full-width">
+                        <label>صور المنتج (يمكنك اختيار عدة صور)</label>
+                        <input type="file" name="images" accept="image/*" multiple required />
+                        <small style="color:#888;">اختر صورة أو أكثر (Ctrl+اختيار متعدد)</small>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">إضافة المنتج</button>
+            </form>
+            <div id="form-message"></div>
+        </section>
+
+        <!-- جدول المنتجات -->
+        <section class="products-list">
+            <h2>📦 قائمة المنتجات</h2>
+            <div id="products-table-container">
+                <table id="products-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>الصور</th>
+                            <th>الاسم</th>
+                            <th>السعر</th>
+                            <th>القسم</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="products-tbody">
+                        <!-- يتم تحميلها بواسطة JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- نافذة تعديل -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeEditModal()">&times;</span>
+            <h2>✏️ تعديل المنتج</h2>
+            <form id="edit-form" enctype="multipart/form-data">
+                <input type="hidden" name="id" id="edit-id" />
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>اسم المنتج</label>
+                        <input type="text" name="name" id="edit-name" required />
+                    </div>
+                    <div class="form-group">
+                        <label>السعر (دولار)</label>
+                        <input type="number" name="price" id="edit-price" step="0.01" required />
+                    </div>
+                    <div class="form-group">
+                        <label>السعر (ريال) - اختياري</label>
+                        <input type="number" name="priceYER" id="edit-priceYER" placeholder="اختياري" />
+                    </div>
+                    <div class="form-group">
+                        <label>القسم</label>
+                        <select name="category" id="edit-category" required>
+                            <option value="أجهزة ستارلينك">أجهزة ستارلينك</option>
+                            <option value="مودمات">مودمات</option>
+                            <option value="إكسسوارات">إكسسوارات</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>الوصف</label>
+                        <textarea name="description" id="edit-description" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>محتويات الصندوق</label>
+                        <input type="text" name="whatsInBox" id="edit-whatsInBox" />
+                    </div>
+                    <div class="form-group full-width">
+                        <label>الصور الحالية</label>
+                        <div id="current-images" style="display:flex;flex-wrap:wrap;gap:8px;padding:8px;background:#0a0a0a;border-radius:8px;border:1px solid #2a2a2a;min-height:60px;">
+                            <span style="color:#888;">جاري التحميل...</span>
+                        </div>
+                    </div>
+                    <div class="form-group full-width">
+                        <label>تغيير الصور (اختياري - سيحذف الصور القديمة)</label>
+                        <input type="file" name="images" accept="image/*" multiple />
+                        <small style="color:#888;">اختر صورة أو أكثر (سيتم استبدال الصور القديمة)</small>
+                    </div>
+                </div>
+                <button type="submit" class="btn-submit">تحديث المنتج</button>
+            </form>
+            <div id="edit-message"></div>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>
