@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>الطيار لتقنية المعلومات</title>
     
-    <!-- ====== PWA ====== -->
+    <!-- PWA -->
     <link rel="manifest" href="/manifest.json" />
     <meta name="theme-color" content="#EED82A" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -41,6 +41,21 @@
     <div class="search-container">
         <input type="text" id="search-input" placeholder="🔍 ابحث عن منتج..." onkeyup="searchProducts()" />
         <button onclick="searchProducts()" class="search-btn">بحث</button>
+    </div>
+
+    <!-- ====== زر تثبيت التطبيق (يظهر فقط عند توفر الميزة) ====== -->
+    <div id="install-banner" style="display:none; background:linear-gradient(135deg, #EED82A, #d4c020); padding:12px 20px; border-radius:12px; margin-bottom:16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px;">
+            <span style="font-size:28px;">📲</span>
+            <div>
+                <div style="color:#000000; font-weight:bold; font-size:16px;">ثبّت التطبيق</div>
+                <div style="color:#333333; font-size:13px;">أضف المتجر إلى شاشة هاتفك للوصول السريع</div>
+            </div>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button onclick="installApp()" style="background:#000000; color:#EED82A; border:none; padding:8px 20px; border-radius:30px; font-weight:bold; cursor:pointer; font-size:14px;">📥 تثبيت</button>
+            <button onclick="dismissInstallBanner()" style="background:rgba(0,0,0,0.1); color:#000000; border:none; padding:8px 16px; border-radius:30px; cursor:pointer; font-size:14px;">✕</button>
+        </div>
     </div>
 
     <section class="section-title">

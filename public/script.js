@@ -79,7 +79,6 @@ function searchProducts() {
     const input = document.getElementById('search-input');
     const query = input.value.trim().toLowerCase();
     
-    // إذا كان الحقل فارغاً، عرض جميع المنتجات
     if (query === '') {
         document.querySelectorAll('.categories button').forEach(btn => btn.classList.remove('active'));
         document.querySelector('.categories button:first-child').classList.add('active');
@@ -87,7 +86,6 @@ function searchProducts() {
         return;
     }
     
-    // تصفية المنتجات حسب الاسم أو القسم
     const filtered = products.filter(p => 
         p.name.toLowerCase().includes(query) ||
         p.category.toLowerCase().includes(query) ||
@@ -96,7 +94,6 @@ function searchProducts() {
     
     renderProducts(filtered);
     
-    // عرض رسالة إذا لم يتم العثور على نتائج
     if (filtered.length === 0) {
         document.getElementById('products-grid').innerHTML = `
             <p style="grid-column:1/-1; text-align:center; padding:40px; color:#888;">
@@ -317,6 +314,66 @@ async function openProductDetail(productId) {
         showNotification('❌ ' + error.message);
     }
 }
+
+// ======================
+// PWA - تثبيت التطبيق
+// ======================
+
+let deferredPrompt = null;
+
+// الاستماع لحدث التثبيت
+window.addEventListener('beforeinstallprompt', (e) => {
+    // منع ظهور النافذة المنبثقة التلقائية
+    e.preventDefault();
+    // حفظ الحدث لاستخدامه لاحقاً
+    deferredPrompt = e;
+    // إظهار البانر المخصص
+    const banner = document.getElementById('install-banner');
+    if (banner) {
+        banner.style.display = 'flex';
+    }
+});
+
+// دالة التثبيت
+function installApp() {
+    if (deferredPrompt) {
+        // إظهار نافذة التثبيت
+        deferredPrompt.prompt();
+        // انتظار اختيار المستخدم
+        deferredPrompt.userChoice.then((choiceResult) => {
+            if (choiceResult.outcome === 'accepted') {
+                showNotification('✅ تم تثبيت التطبيق بنجاح!');
+            } else {
+                showNotification('❌ تم إلغاء التثبيت');
+            }
+            // إخفاء البانر
+            const banner = document.getElementById('install-banner');
+            if (banner) {
+                banner.style.display = 'none';
+            }
+            deferredPrompt = null;
+        });
+    } else {
+        showNotification('⚠️ التثبيت غير متاح حالياً، استخدم القائمة يدوياً');
+    }
+}
+
+// دالة إخفاء البانر
+function dismissInstallBanner() {
+    const banner = document.getElementById('install-banner');
+    if (banner) {
+        banner.style.display = 'none';
+    }
+}
+
+// التحقق مما إذا كان التطبيق مثبتاً بالفعل
+window.addEventListener('appinstalled', () => {
+    const banner = document.getElementById('install-banner');
+    if (banner) {
+        banner.style.display = 'none';
+    }
+    showNotification('🎉 شكراً لتثبيت تطبيق الطيار!');
+});
 
 // ======================
 // تشغيل التطبيق
